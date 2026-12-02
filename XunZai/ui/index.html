@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>迅载 1.2.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell" id="shell">
+    <header class="chrome">
+      <div class="tabs" id="tabs"></div>
+      <button class="newtab" id="newTab" type="button" title="新标签页 (Ctrl+T)">+</button>
+      <div class="chrome-space"></div>
+      <button class="icon-btn" id="homeBtn" type="button" title="主页">⌂</button>
+      <button class="icon-btn" id="menuBtn" type="button" title="书签 / 历史 / 下载记录">⋮</button>
+    </header>
+
+    <div class="addressbar">
+      <button class="icon-btn" id="back" type="button" title="后退">←</button>
+      <button class="icon-btn" id="forward" type="button" title="前进">→</button>
+      <button class="icon-btn" id="reload" type="button" title="刷新">⟳</button>
+      <div class="omnibox">
+        <span class="scheme" id="scheme">⌕</span>
+        <input id="address" type="text" spellcheck="false" placeholder="搜索或输入网址">
+        <button class="star ttext" id="translateBtn" type="button" title="翻译此页">译</button>
+        <button class="star" id="starBtn" type="button" title="收藏本页">☆</button>
+      </div>
+      <button class="dl-btn" id="dlBtn" type="button" title="下载">
+        下载<span class="badge" id="dlBadge">0</span>
+      </button>
+    </div>
+
+    <div class="menu-pop hidden" id="menuPop">
+      <div class="menu-tabs">
+        <button class="menu-tab active" type="button" data-view="bookmarks">书签</button>
+        <button class="menu-tab" type="button" data-view="history">历史</button>
+        <button class="menu-tab" type="button" data-view="downloads">下载记录</button>
+      </div>
+      <div class="menu-body" id="menuBody"></div>
+      <div class="menu-foot">
+        <button class="link-btn" id="menuClear" type="button">清空当前列表</button>
+      </div>
+    </div>
+
+    <main class="content">
+      <div class="stage" id="stage">
+        <div class="page-host" id="pageHost"></div>
+
+        <section class="home" id="home">
+          <div class="home-inner">
+            <div class="wordmark">迅载</div>
+            <p class="tagline">内置浏览器 · 嗅探直链 · 多线程下载 <span class="ver" id="ver">v1.2.0</span></p>
+
+            <form class="home-search" id="homeSearch">
+              <input id="homeInput" type="text" spellcheck="false" placeholder="搜索或输入网址">
+              <button type="submit" aria-label="前往">→</button>
+            </form>
+
+            <div class="quick" id="quick"></div>
+
+            <div class="home-machine" id="machine">正在读取本机信息…</div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sheet" id="sheet">
+        <header class="sheet-head">
+          <div class="sheet-tabs">
+            <button class="sheet-tab active" type="button" data-panel="jobs">下载</button>
+            <button class="sheet-tab" type="button" data-panel="bookmarks">书签</button>
+            <button class="sheet-tab" type="button" data-panel="history">历史</button>
+          </div>
+          <button class="icon-btn" id="closeSheet" type="button" title="收起">✕</button>
+        </header>
+
+        <div class="panel-body" data-panel="jobs">
+          <div class="sheet-add">
+            <input id="dlUrl" type="text" spellcheck="false" placeholder="粘贴直链，按最高线程下载">
+            <button class="btn primary" id="dlStart" type="button">开始</button>
+          </div>
+          <div class="save-dir">
+            <span class="label">保存到</span>
+            <span class="path" id="saveDir">—</span>
+            <button class="link-btn" id="changeDir" type="button">更改</button>
+          </div>
+          <div class="jobs" id="jobs">
+            <div class="jobs-empty" id="jobsEmpty">还没有下载任务。浏览网页时点击下载链接，会自动出现在这里。</div>
+          </div>
+        </div>
+
+        <div class="panel-body hidden" data-panel="bookmarks">
+          <div class="lib-list" id="bookmarkList"></div>
+          <div class="panel-foot">
+            <button class="link-btn" id="clearBookmarks" type="button">清空书签</button>
+          </div>
+        </div>
+
+        <div class="panel-body hidden" data-panel="history">
+          <div class="lib-list" id="historyList"></div>
+          <div class="panel-foot">
+            <button class="link-btn" id="clearHistory" type="button">清空历史</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
