@@ -67,7 +67,7 @@ public final class PclDownloader {
 
     private static final String DEFAULT_UA =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-          + "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 PCL2/2.9.0";
+          + "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 XunZai/1.2.0";
 
     private final Map<String, Job> jobs = new ConcurrentHashMap<>();
     private final AtomicLong seq = new AtomicLong();
