@@ -138,7 +138,7 @@ job 1 completed
 | `xunzai-java/xunzai-downloader.jar` | 编译产物（26 KB） |
 | `xunzai-java/jre-min/` | jlink 精简运行时（43.8 MB，仅 `java.base` + `jdk.httpserver`） |
 | `hdl/build/JavaEngine.cs` | C# 桥接层（`JavaEngine` + 新 `DownloadTask`） |
-| `hdl/build/XunZai.cs` | 反编译后改造的宿主源码（程序集版本 1.2.0.0） |
+| `hdl/build/XunZai.cs` | 宿主源码，由自有旧版 HyperDL 迁移而来（程序集版本 1.2.0.0） |
 | `hdl/build/xunzai.ico` + `make_icon.ps1` + `IconWriter.cs` | 应用图标及其生成器 |
 | `ui/` | 前端源码（index.html / app.js / style.css），构建时部署到安装目录 |
 | `hdl/build/patch*.py`、`rename.py`、`sync_version.py` | 自动化改造脚本（删旧引擎、改名、版本同步） |
@@ -155,7 +155,7 @@ data\                        ← WebView2 配置 + library.json（书签/历史/
 uninstall.cmd               ← 卸载
 ```
 
-原版宿主 exe 留档在仓库 `hdl/baseline/HyperDL.exe.original`，前端原版在 `ui/app.js.original`。
+旧版宿主 exe 与前端原版留档在本地 `hdl/baseline/`、`ui/app.js.original`（不进仓库）。
 
 ## 7. 本地 API
 
