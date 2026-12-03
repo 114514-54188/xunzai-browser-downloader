@@ -49,7 +49,7 @@ Write-Host ("      jar = {0:N0} 字节" -f (Get-Item $jarPath).Length)
 # ---------- 2) jlink 运行时 ----------
 Write-Host "[2/5] 生成精简 Java 运行时" -ForegroundColor Cyan
 Remove-Item -Recurse -Force $jreOut -ErrorAction SilentlyContinue
-& "$jdk\bin\jlink.exe" --add-modules java.base,jdk.httpserver --output $jreOut --strip-debug --no-header-files --no-man-pages 2>$null
+& "$jdk\bin\jlink.exe" --add-modules java.base,jdk.httpserver,jdk.crypto.ec --output $jreOut --strip-debug --no-header-files --no-man-pages 2>$null
 if (-not (Test-Path "$jreOut\bin\java.exe")) { throw "jlink 失败" }
 $jreSize = (Get-ChildItem -Recurse $jreOut | Measure-Object -Property Length -Sum).Sum
 Write-Host ("      runtime = {0:N1} MB" -f ($jreSize / 1MB))
